@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Bill #{{ bill.id }}{% endblock %}
+
+{% block content %}
+<h2>Bill #{{ bill.id }}</h2>
+
+{% if bill.patient %}
+    <p><strong>Patient:</strong> {{ bill.patient.name }}</p>
+<!-- {% elif bill.customer %} -->
+    <!-- <p><strong>Customer:</strong> {{ bill.customer.name }}</p> -->
+{% else %}
+    <p><em>No Customer or Patient assigned.</em></p>
+{% endif %}
+
+<p><strong>Date:</strong> {{ bill.date|date:"M d, Y H:i" }}</p>
+
+<h4>Items</h4>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Qty</th>
+            <th>Line Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in bill_items %}
+        <tr>
+            <td>{{ item.product.name }}</td>
+            <td>Rs{{ item.product.price }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>Rs{{ item.line_total }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">No items in this bill.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h5><strong>Total:</strong> Rs. {{ bill.total }}</h5>
+
+<div class="mt-3">
+    <a href="{% url 'edit_bill' bill.id %}" class="btn btn-primary">Edit Bill</a>
+    <a href="{% url 'delete_bill' bill.id %}" class="btn btn-danger">Delete Bill</a>
+    <a href="{% url 'bill_list' %}" class="btn btn-secondary">Back to Bills</a>
+</div>
+{% endblock %}

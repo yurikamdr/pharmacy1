@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Patient: {{ patient.name }}{% endblock %}
+
+{% block content %}
+<h2>Patient Details</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Name</th>
+        <td>{{ patient.name }}</td>
+    </tr>
+    <tr>
+        <th>Email</th>
+        <td>{{ patient.email }}</td>
+    </tr>
+    <tr>
+        <th>Phone</th>
+        <td>{{ patient.phone }}</td>
+    </tr>
+    <tr>
+        <th>Address</th>
+        <td>{{ patient.address|linebreaks }}</td>
+    </tr>
+    <tr>
+        <th>Date of Birth</th>
+        <td>{{ patient.date_of_birth }}</td>
+    </tr>
+    <tr>
+        <th>Medical ID</th>
+        <td>{{ patient.medical_id }}</td>
+    </tr>
+</table>
+
+<a href="{% url 'edit_patient' patient.id %}" class="btn btn-primary">Edit</a>
+<a href="{% url 'delete_patient' patient.id %}" class="btn btn-danger">Delete</a>
+<a href="{% url 'patient_list' %}" class="btn btn-secondary">Back to List</a>
+{% endblock %}

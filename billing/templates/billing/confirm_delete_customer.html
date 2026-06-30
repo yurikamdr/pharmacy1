@@ -1,0 +1,28 @@
+<!-- {% extends "base.html" %}
+{% block content %}
+<h2>{{ title }}</h2>
+<p>Are you sure you want to delete "{{ object }}"?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    <a href="javascript:history.back()" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %} -->
+
+{% extends "base.html" %}
+
+{% block content %}
+<h2>{{ customer.name }}</h2>
+
+<p><strong>Age:</strong> {{ customer.age }}</p>
+<p><strong>Gender:</strong> {{ customer.gender }}</p>
+<p><strong>Medical History:</strong> {{ customer.medical_history }}</p>
+<p><strong>Admission Date:</strong> {{ customer.admission_date }}</p>
+
+<a href="{% url 'edit_customer' customer.id %}" class="btn btn-primary">Edit</a>
+
+<!-- 🗑️ Delete Button -->
+<a href="{% url 'delete_customer' customer.id %}" class="btn btn-danger">Delete</a>
+
+<a href="{% url 'customer_list' %}" class="btn btn-secondary">Back to List</a>
+{% endblock %}

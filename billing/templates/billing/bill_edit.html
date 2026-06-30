@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Bill #{{ bill.id }}{% endblock %}
+
+{% block content %}
+<h2>Edit Bill #{{ bill.id }}</h2>
+
+<form method="post" novalidate>
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    <!-- <div class="mb-3">
+        {{ form.customer.label_tag }}
+        {{ form.customer }}
+    </div> -->
+
+    <div class="mb-3">
+        {{ form.patient.label_tag }}
+        {{ form.patient }}
+    </div>
+
+    <!-- Add other fields as needed -->
+
+    <button type="submit" class="btn btn-primary">Update</button>
+    <a href="{% url 'bill_list' %}" class="btn btn-secondary">Cancel</a>
+</form>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Line Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in bill_items %}
+        <tr>
+            <td>{{ item.product.name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>Rs{{ item.line_total }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<p><strong>Total:</strong> Rs{{ bill.total }}</p>
+
+<h4>Add Product to Bill</h4>
+<form method="post" action="{% url 'add_bill_item' bill.id %}">
+    {% csrf_token %}
+    {{ item_form.as_p }}
+    <button type="submit" class="btn btn-success">Add Product</button>
+</form>
+
+{% endblock %}
